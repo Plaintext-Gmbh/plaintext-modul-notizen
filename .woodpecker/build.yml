@@ -2,8 +2,6 @@
 # Keine Secrets: Lesen aus Reposilite braucht keine Anmeldung.
 when:
   - event: pull_request
-  - event: push
-    branch: main
   - event: manual
 
 steps:

@@ -52,6 +52,18 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <resources>
+            <!-- docs/ (arc42, Karte 2882) ins Jar: die Modulverwaltung zeigt die Doku der laufenden Version. -->
+            <resource><directory>src/main/resources</directory></resource>
+            <resource>
+                <directory>${project.basedir}/docs</directory>
+                <targetPath>META-INF/plaintext-doku/${project.artifactId}</targetPath>
+                <includes><include>*.md</include><include>*.svg</include></includes>
+            </resource>
+        </resources>
+    </build>
+
     <repositories>
         <!-- Reposilite (LAN): root-v2-Artefakte und die eigenen Releases (Karte 2412). -->
         <repository>

@@ -11,30 +11,30 @@
     min-width: 34px;
     height: 32px;
     padding: 0 10px;
-    border: 1px solid var(--surface-border, #cbd5e1);
+    border: 1px solid var(--pt-flaeche-rand);
     border-radius: 6px;
-    background: var(--surface-card, #fff);
-    color: var(--text-color, #1f2937);
+    background: var(--pt-flaeche);
+    color: var(--pt-text);
     cursor: pointer;
 }
 
 .notizen-knopf:hover {
-    background: var(--surface-hover, #f1f5f9);
+    background: var(--pt-flaeche-leise);
 }
 
 .notizen-knopf:focus-visible {
-    outline: 2px solid var(--primary-color, #2563eb);
+    outline: 2px solid var(--pt-akzent);
     outline-offset: 2px;
 }
 
 .notizen-status {
     margin-left: auto;
     font-size: 0.85rem;
-    color: var(--text-color-secondary, #64748b);
+    color: var(--pt-text-leise);
 }
 
 .notizen-fehler {
-    color: var(--red-600, #dc2626);
+    color: var(--red-600, var(--pt-status-fehler));
 }
 
 .notizen-text {
@@ -43,10 +43,10 @@
     min-height: 320px;
     height: calc(100vh - 300px);
     padding: 12px;
-    border: 1px solid var(--surface-border, #cbd5e1);
+    border: 1px solid var(--pt-flaeche-rand);
     border-radius: 8px;
-    background: var(--surface-card, #fff);
-    color: var(--text-color, #1f2937);
+    background: var(--pt-flaeche);
+    color: var(--pt-text);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.95rem;
     line-height: 1.5;
@@ -57,7 +57,7 @@
 .notizen-fenster-rahmen {
     margin: 0;
     padding: 10px;
-    background: var(--surface-ground, #f8fafc);
+    background: var(--pt-flaeche-leise);
     font-family: system-ui, sans-serif;
 }
 
@@ -68,7 +68,7 @@
 .notizen-hinweis {
     padding: 12px 16px;
     border-radius: 8px;
-    background: var(--surface-ground, #f8fafc);
+    background: var(--pt-flaeche-leise);
 }
 
 .notizen-formular {

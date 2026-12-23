@@ -13,6 +13,7 @@ steps:
     commands:
       - mvn -B -Dmaven.build.cache.enabled=false clean verify
       - bash ci/traeger-lader-test.sh
+      - bash ci/release-cache-test.sh
       - bash -n ci/release.sh
 
   js-tests:

@@ -54,7 +54,7 @@
         <dependency>
             <groupId>ch.plaintext</groupId>
             <artifactId>plaintext-primeunit</artifactId>
-            <version>0.1.2</version>
+            <version>0.2.0</version>
             <scope>test</scope>
         </dependency>
         <!-- Bringt die pt-Bausteine, gegen die PrimeUnit die Seiten prüft. -->

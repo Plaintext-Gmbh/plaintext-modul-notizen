@@ -1,10 +1,10 @@
-# Frozen violations, written by PrimeUnit: <count> <rule> <file>. "0 <rule> *" marks a rule as frozen.
+# Frozen violations, written by PrimeUnit: <count> <rule> <file> | <component> <attribute>. "0 <rule> *" marks a rule as frozen.
 # Numbers only go down. A rule is frozen once, on purpose: -Dprimeunit.freeze=<rule> (or: all), never in CI.
 0 ajax-ziel-container *
 0 ajax-ziel-in-tabelle *
 0 bild-alt *
 0 dialog-breite *
-1 dialog-breite src/main/resources/META-INF/resources/notizen.xhtml
+1 dialog-breite src/main/resources/META-INF/resources/notizen.xhtml | p:dialog width
 0 dialog-mobile-safe *
 0 dialog-process *
 0 echte-umlaute *

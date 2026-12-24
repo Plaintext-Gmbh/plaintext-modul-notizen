@@ -50,6 +50,19 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- Regeln für die JSF-Seiten, geprüft von PlaintextPrimeUnitTest (Karte 3166). -->
+        <dependency>
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-primeunit</artifactId>
+            <version>0.1.2</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Bringt die pt-Bausteine, gegen die PrimeUnit die Seiten prüft. -->
+        <dependency>
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-root-template</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>

@@ -51,10 +51,10 @@ Es ist noch keine Speicher-Ablage eingerichtet.;fr;Aucun espace de stockage n'es
 Es ist noch keine Speicher-Ablage eingerichtet.;it;Non è ancora configurato alcun archivio.
 Speicher-Ablage;en;File store
 Speicher-Ablage;fr;Espace de stockage
-Speicher-Ablage;it;Archivio
-Ordner in der Ablage;en;Folder in the store
-Ordner in der Ablage;fr;Dossier dans l'espace
-Ordner in der Ablage;it;Cartella nell'archivio
+Speicher-Ablage;it;Archivio file
+Ordner in der Ablage;en;Folder in the file store
+Ordner in der Ablage;fr;Dossier dans l'espace de stockage
+Ordner in der Ablage;it;Cartella nell'archivio file
 Prüfen;en;Check
 Prüfen;fr;Vérifier
 Prüfen;it;Verifica

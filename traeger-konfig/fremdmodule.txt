@@ -12,5 +12,5 @@ bib org.graalvm.truffle:truffle-api:25.0.5.1
 bib org.graalvm.shadowed:icu4j:25.0.5.1
 bib org.graalvm.shadowed:xz:25.0.5.1
 bib org.eclipse.jgit:org.eclipse.jgit:7.8.1.202611041320-r
-modul ch.plaintext:plaintext-modul-files:1.9.0
+modul ch.plaintext:plaintext-modul-files:1.9.1
 modul ch.plaintext:plaintext-modul-freigabe:4.3.0

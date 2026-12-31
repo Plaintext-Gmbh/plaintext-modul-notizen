@@ -11,3 +11,11 @@ plaintext:
   module:
     auswahl: true
   # Keine plaintext.menu.module-roles: jedes Modul ist fuer alle angemeldeten Benutzer frei (demo vergibt Rollen).
+  # Karte 3439: eine lokale Speicher-Ablage «traeger» im Temp-Ordner, sonst gibt es nichts auszuwählen. Keine Geheimnisse.
+  ablagen:
+    lokal:
+      basis: ${java.io.tmpdir}/plaintext-traeger-ablagen
+  speicher:
+    traeger:
+      art: lokal
+      pfad: traeger

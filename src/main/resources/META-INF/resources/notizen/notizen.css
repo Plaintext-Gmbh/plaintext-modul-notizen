@@ -79,6 +79,21 @@
     margin: 14px 0;
 }
 
+.notizen-ordner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.notizen-ordner .notizen-ordnerfeld {
+    flex: 1 1 160px;
+    min-width: 0;
+}
+
+.notizen-wahl-meldung:empty {
+    display: none;
+}
+
 .notizen-knoepfe {
     display: flex;
     gap: 8px;

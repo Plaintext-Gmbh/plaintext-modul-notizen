@@ -60,6 +60,11 @@ public class NotizenEinstellungenBackingBean implements Serializable {
         return security.ifGranted("ADMIN") || security.ifGranted("ROOT");
     }
 
+    /** Karte 3439: Ordner auswählen kann nur ROOT, siehe {@link NotizenAblageController}. ADMIN tippt ihn wie bisher ein. */
+    public boolean isOrdnerWaehlbar() {
+        return security.ifGranted("ROOT");
+    }
+
     private boolean verweigert() {
         if (isDarf()) {
             return false;

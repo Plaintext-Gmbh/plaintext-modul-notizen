@@ -89,8 +89,18 @@
                             <f:selectItems value="#{notizenEinstellungenBean.ablagen}"/>
                         </p:selectOneMenu>
                         <p:outputLabel for="ordner" value="#{i18n.t('Ordner in der Ablage')}"/>
-                        <p:inputText id="ordner" value="#{notizenEinstellungenBean.ordner}"/>
+                        <div class="notizen-ordner">
+                            <p:inputText id="ordner" value="#{notizenEinstellungenBean.ordner}" styleClass="notizen-ordnerfeld"/>
+                            <h:panelGroup rendered="#{notizenEinstellungenBean.ordnerWaehlbar}">
+                                <button type="button" class="notizen-knopf" data-ordnerwahl="#{request.contextPath}/"
+                                        data-text-fehlt="#{i18n.t('Die Dateiansicht fehlt oder ist zu alt. Eine Administratorin oder ein Administrator aktualisiert dafür das Modul «files».')}"
+                                        data-text-ablage="#{i18n.t('Zuerst eine Speicher-Ablage wählen.')}">
+                                    <span class="pi pi-folder-open"></span> #{i18n.t('Auswählen')}
+                                </button>
+                            </h:panelGroup>
+                        </div>
                     </div>
+                    <p class="notizen-wahl-meldung" role="status"></p>
                     <div class="notizen-knoepfe">
                         <p:commandButton id="pruefen" value="#{i18n.t('Prüfen')}" icon="pi pi-refresh"
                                          action="#{notizenEinstellungenBean.pruefen}" process="@form" update="@form"/>

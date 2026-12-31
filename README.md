@@ -36,7 +36,8 @@ Offen, MPL-2.0.
 
 4. **Optional Einstellungen je Mandant** (sonst: die einzige eingerichtete Ablage,
    Ordner `notizen`): Schlüssel `notizen.ablage` und `notizen.ordner`, setzbar auf der
-   Einstellungsseite (mit «Prüfen»-Knopf: Probe schreiben, lesen, löschen).
+   Einstellungsseite (mit «Prüfen»-Knopf: Probe schreiben, lesen, löschen). ROOT kann den
+   Ordner auch auswählen, wenn `plaintext-modul-files` ab 1.9.0 geladen ist.
 
 ## Entwicklung
 

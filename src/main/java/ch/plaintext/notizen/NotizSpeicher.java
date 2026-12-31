@@ -4,6 +4,7 @@
 package ch.plaintext.notizen;
 
 import ch.plaintext.PlaintextSecurity;
+import ch.plaintext.ablagen.AblageEintrag;
 import ch.plaintext.ablagen.DateiAblage;
 import ch.plaintext.ablagen.DateiAblagenRegister;
 import ch.plaintext.settings.ISettingsService;
@@ -114,6 +115,20 @@ public class NotizSpeicher {
             a.loesche(probe);
         }
         return a.name();
+    }
+
+    /**
+     * Direkte Unterordner für die Auswahl in den Einstellungen (Karte 3439), leer = oberste Ebene. Nur Ordner, deren Namen
+     * {@link #segment} unverändert lässt: aus einem anderen würde beim Speichern der Notiz still ein neuer Ordner.
+     */
+    public List<String> unterordner(String ablageName, String ordner) throws IOException {
+        if (!ordner.isEmpty() && !segmente(ordner).equals(ordner)) {
+            throw new IllegalArgumentException("Ungültiger Ordner");
+        }
+        String vor = ordner.isEmpty() ? "" : ordner + "/";
+        return oeffne(ablageName).liste(ordner).stream().filter(AblageEintrag::ordner).map(AblageEintrag::pfad)
+                .filter(p -> p.startsWith(vor) && segment(p.substring(vor.length())).equals(p.substring(vor.length())))
+                .sorted().toList();
     }
 
     private DateiAblage ablage(String mandat) throws IOException {

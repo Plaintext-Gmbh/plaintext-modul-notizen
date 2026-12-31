@@ -11,6 +11,8 @@
  *    Die Textregeln sind reine Funktionen (REGELN), getestet in src/test/js/notizen.test.js.
  *  - «In eigenem Fenster öffnen»: dieselbe Seite mit ?fenster=1.
  *  - «Einstellungen» (nur ADMIN/ROOT): Dialog notizenEinstellungen (Karte 2470).
+ *  - «Auswählen» beim Ordner (nur ROOT, Karte 3439): Dialog der gemeinsamen Dateiansicht aus plaintext-modul-files,
+ *    erst beim Klick geladen. Fehlt sie oder ist sie zu alt, steht das im Dialog; eintippen geht immer.
  *  - Fokus: hat das andere Fenster inzwischen gespeichert, neu laden (remoteCommand notizNeuLaden).
  */
 (function () {
@@ -213,6 +215,61 @@
         plane();
     }
 
+    /** Lädt die gemeinsame Dateiansicht einmal; fertig läuft auch, wenn eine Datei fehlt. */
+    function ladeAblage(wurzel, fertig) {
+        if (window.Ablage) {
+            fertig();
+            return;
+        }
+        var stil = document.createElement('link');
+        stil.rel = 'stylesheet';
+        stil.href = wurzel + 'files/ablage.css';
+        document.head.appendChild(stil);
+        function skript(name, danach) {
+            var s = document.createElement('script');
+            s.src = wurzel + 'files/' + name;
+            s.onload = s.onerror = function () {
+                s.remove();
+                danach();
+            };
+            document.head.appendChild(s);
+        }
+        skript('ablage-texte.js', function () {
+            skript('ablage.js', fertig);
+        });
+    }
+
+    function waehleOrdner(k) {
+        var formular = k.closest('form');
+        var ablage = formular.querySelector('[id$="ablage_input"]').value;
+        var feld = formular.querySelector('.notizen-ordnerfeld');
+        var meldung = formular.querySelector('.notizen-wahl-meldung');
+        meldung.textContent = ablage ? '' : k.getAttribute('data-text-ablage');
+        if (!ablage) {
+            return;
+        }
+        var wurzel = k.getAttribute('data-ordnerwahl');     // endet mit «/»: ein leeres Attribut liesse JSF weg
+        k.disabled = true;
+        ladeAblage(wurzel, function () {
+            k.disabled = false;
+            if (!window.Ablage || !(window.Ablage.stand >= 2)) {
+                meldung.textContent = k.getAttribute('data-text-fehlt');
+                return;
+            }
+            k.focus();
+            window.Ablage.auswaehlen({
+                api: wurzel + 'notizen/api/ablage/' + encodeURIComponent(ablage),
+                wurzelName: ablage,
+                was: 'ordner',
+                speicher: 'notizen-ordner',
+                start: {ordner: feld.value.trim()},
+                onWahl: function (pfad) {
+                    feld.value = pfad || 'notizen';     // die ganze Ablage gibt es nicht, leer heisst Standardordner
+                }
+            });
+        });
+    }
+
     document.addEventListener('input', function (ev) {
         if (ev.target && ev.target.classList && ev.target.classList.contains('notizen-text')) {
             plane();
@@ -220,6 +277,11 @@
     });
 
     document.addEventListener('click', function (ev) {
+        var wahl = ev.target && ev.target.closest ? ev.target.closest('[data-ordnerwahl]') : null;
+        if (wahl) {
+            waehleOrdner(wahl);
+            return;
+        }
         var k = ev.target && ev.target.closest ? ev.target.closest('[data-format],[data-fenster],[data-einstellungen]') : null;
         if (!k || !k.closest('.notizen')) {
             return;

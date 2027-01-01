@@ -1,118 +1,35 @@
-/* Karte 2096: Notizen. Nur Theme-Variablen, damit Hell und Dunkel stimmen. */
-.notizen-leiste {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 8px;
+/* Karten 2096 und 3458: Notizen. Knöpfe, Felder und Auswahlliste kommen aus pt-seite.css, hier steht nur, was die Seite mehr braucht. */
+.notizen { display: flex; flex-direction: column; gap: var(--pt-abstand-2); }
+#inhalt .notizen :is(.notizen-titel, .notizen-text) { box-sizing: border-box; width: 100%; font-size: 16px; }
+#inhalt .notizen .notizen-titel { font-weight: 600; }
+#inhalt .notizen .notizen-text {
+    min-height: 16rem; height: calc(100dvh - 27rem); padding: var(--pt-abstand-3); resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; line-height: 1.5;
 }
 
-.notizen-knopf {
-    min-width: 34px;
-    height: 32px;
-    padding: 0 10px;
-    border: 1px solid var(--pt-flaeche-rand);
-    border-radius: 6px;
-    background: var(--pt-flaeche);
-    color: var(--pt-text);
-    cursor: pointer;
-}
+#inhalt .notizen-auswahl input { padding-right: 2.5rem; font-size: 16px; text-overflow: ellipsis; }
+.notizen-auswahl > .pi { position: absolute; top: 50%; right: var(--pt-abstand-3); transform: translateY(-50%); color: var(--pt-text-leise); pointer-events: none; }
+.notizen-auswahl ul { max-height: min(24rem, 50vh); }
+.notizen-auswahl li { display: flex; justify-content: space-between; gap: var(--pt-abstand-3); overflow-wrap: anywhere; }
+.notizen-auswahl li small { flex: none; color: var(--pt-text-leise); }
+.notizen-auswahl li.notizen-hinweis { color: var(--pt-text-leise); cursor: default; }
 
-.notizen-knopf:hover {
-    background: var(--pt-flaeche-leise);
-}
+.notizen-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-abstand-1); }
+.notizen-leiste .pt-knopf { min-width: 2.5rem; }
+.notizen-loeschen { margin-left: auto; }
 
-.notizen-knopf:focus-visible {
-    outline: 2px solid var(--pt-akzent);
-    outline-offset: 2px;
-}
+.notizen-status { min-height: 1.5em; margin: 0; color: var(--pt-text-leise); font-size: var(--pt-schrift-klein); }
+.notizen-status.notizen-fehler { color: var(--pt-status-fehler); }
+.notizen-konflikt { padding: var(--pt-abstand-3); border-radius: var(--pt-radius, 6px); background: var(--pt-status-fehler-flaeche); color: var(--pt-status-fehler); }
+.notizen-konflikt p { margin: 0 0 var(--pt-abstand-2); }
+.notizen [hidden] { display: none; }
 
-.notizen-status {
-    margin-left: auto;
-    font-size: 0.85rem;
-    color: var(--pt-text-leise);
-}
+.notizen-ziel { max-width: 40rem; }
+#inhalt .notizen-ziel select { box-sizing: border-box; width: 100%; font-size: 16px; }
+.notizen-wahl-meldung:empty { display: none; }
 
-.notizen-fehler {
-    color: var(--red-600, var(--pt-status-fehler));
-}
-
-.notizen-text {
-    width: 100%;
-    box-sizing: border-box;
-    min-height: 320px;
-    height: calc(100vh - 300px);
-    padding: 12px;
-    border: 1px solid var(--pt-flaeche-rand);
-    border-radius: 8px;
-    background: var(--pt-flaeche);
-    color: var(--pt-text);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    resize: vertical;
-}
-
-/* Popup (notizen.html?fenster=1): der Editor füllt das Fenster. */
-.notizen-fenster-rahmen {
-    margin: 0;
-    padding: 10px;
-    background: var(--pt-flaeche-leise);
-    font-family: system-ui, sans-serif;
-}
-
-.notizen-im-fenster .notizen-text {
-    height: calc(100vh - 70px);
-}
-
-.notizen-hinweis {
-    padding: 12px 16px;
-    border-radius: 8px;
-    background: var(--pt-flaeche-leise);
-}
-
-.notizen-formular {
-    display: grid;
-    grid-template-columns: max-content minmax(200px, 360px);
-    gap: 10px 14px;
-    align-items: center;
-    margin: 14px 0;
-}
-
-.notizen-ordner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.notizen-ordner .notizen-ordnerfeld {
-    flex: 1 1 160px;
-    min-width: 0;
-}
-
-.notizen-wahl-meldung:empty {
-    display: none;
-}
-
-.notizen-knoepfe {
-    display: flex;
-    gap: 8px;
-}
-
-.notizen-meldung {
-    margin-top: 12px;
-}
-
-.notizen-ok {
-    color: var(--green-700, #15803d);
-}
-
-@media (max-width: 600px) {
-    .notizen-formular {
-        grid-template-columns: 1fr;
-    }
-
-    .notizen-text {
-        height: calc(100vh - 240px);
-    }
-}
+/* Eigenes Fenster (?fenster=1): gleiche Seite ohne Menü, Kopf- und Fusszeile. */
+body:has(.notizen-im-fenster) :is(.layout-topbar, .menu-wrapper, .layout-config, .layout-footer, .layout-mask) { display: none; }
+/* !important: die Menüarten der Hülle setzen den Rand je mit eigener, längerer Regel. */
+body:has(.notizen-im-fenster) .layout-main { margin: 0 !important; padding: 0 !important; }
+#inhalt .notizen-im-fenster .notizen-text { height: calc(100dvh - 17rem); }

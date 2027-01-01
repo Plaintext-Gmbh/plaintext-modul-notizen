@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--/* Karten 2096 und 3458: eigene Notizen. Controller: NotizenSeite, Verhalten: notizen/notizen.js. Mit ?fenster=1 blendet notizen.css
+       Menü und Kopfzeile aus. */-->
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{huelle/seite :: seite(${i18n.text('Notizen')}, ~{::inhalt})}">
+<th:block th:fragment="inhalt">
+    <link rel="stylesheet" th:href="@{/notizen/notizen.css}"/>
+
+    <header th:replace="~{huelle/bausteine :: kopf(${i18n.text('Notizen')}, null, ~{::#notizen-aktionen})}"></header>
+    <th:block th:if="${false}">
+        <div id="notizen-aktionen" class="pt-reihe">
+            <form th:if="${notiz}" method="post" th:action="@{${adresse}}">
+                <input type="hidden" name="aktion" value="neu"/>
+                <input th:if="${fenster}" type="hidden" name="fenster" value="1"/>
+                <button class="pt-knopf" id="notizen-neu"><i class="pi pi-plus" aria-hidden="true"></i><span th:text="${i18n.text('Neue Notiz')}"></span></button>
+            </form>
+            <button th:if="${notiz != null and !fenster}" type="button" class="pt-knopf pt-knopf-leise" data-notizen-fenster th:title="${i18n.text('In eigenem Fenster öffnen')}" th:aria-label="${i18n.text('In eigenem Fenster öffnen')}"><i class="pi pi-external-link" aria-hidden="true"></i></button>
+            <a th:if="${darf and !fenster}" id="notizen-einstellungen" class="pt-knopf pt-knopf-leise" th:href="@{${adresse}(ansicht=einstellungen)}" th:title="${i18n.text('Notizen-Einstellungen')}" th:aria-label="${i18n.text('Notizen-Einstellungen')}"><i class="pi pi-cog" aria-hidden="true"></i></a>
+        </div>
+    </th:block>
+
+    <p th:if="${ohneAblage}" class="pt-karte" th:text="${i18n.text('Für Notizen ist noch keine Speicher-Ablage eingerichtet.')}"></p>
+    <p th:if="${fehler}" class="pt-karte pt-feldfehler" role="alert" th:text="${i18n.meldung(fehler)}"></p>
+
+    <div th:if="${notiz}" class="notizen" th:classappend="${fenster} ? 'notizen-im-fenster'" id="notizen"
+         th:data-id="${notiz.id}" th:data-stand="${notiz.stand}" th:data-adresse="@{${adresse}}"
+         th:data-text-erste="${i18n.text('Meine Notizen')}" th:data-text-ohne="${i18n.text('Ohne Titel')}"
+         th:data-text-speichert="${i18n.text('Speichert …')}" th:data-text-gespeichert="${i18n.text('Gespeichert')}"
+         th:data-text-leer="${i18n.text('Keine Treffer')}" th:data-text-mehr="${i18n.text('Es gibt weitere. Die Suche grenzt ein.')}"
+         th:data-text-weg="${i18n.text('Diese Notiz wurde inzwischen gelöscht.')}" th:data-text-zulang="${i18n.text('Der Text oder der Titel ist zu lang.')}"
+         th:data-text-veraltet="${i18n.text('Diese Notiz wurde inzwischen an anderer Stelle geändert. Ihr Text ist noch nicht gespeichert.')}"
+         th:data-text-netz="${i18n.text('Nicht gespeichert, neuer Versuch folgt. Ihr Text steht noch hier.')}">
+
+        <div class="pt-auswahl notizen-auswahl">
+            <input type="text" id="notizen-suche" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="notizen-treffer"
+                   th:aria-label="${i18n.text('Notiz wählen oder suchen')}" th:placeholder="${i18n.text('Notiz wählen oder suchen')}"/>
+            <i class="pi pi-chevron-down" aria-hidden="true"></i>
+            <ul id="notizen-treffer" role="listbox" th:aria-label="${i18n.text('Notizen')}" hidden></ul>
+        </div>
+
+        <input type="text" id="notizen-titel" class="notizen-titel" autocomplete="off" th:maxlength="${maxTitel}" th:value="${notiz.titel}"
+               th:aria-label="${i18n.text('Titel')}" th:placeholder="${notiz.id == 'erste' ? i18n.text('Meine Notizen') : i18n.text('Ohne Titel')}"/>
+
+        <div class="notizen-leiste" role="toolbar" th:aria-label="${i18n.text('Formatieren')}">
+            <button type="button" class="pt-knopf pt-knopf-leise" data-format="fett" th:title="${i18n.text('Fett')}" th:aria-label="${i18n.text('Fett')}"><b>B</b></button>
+            <button type="button" class="pt-knopf pt-knopf-leise" data-format="punkt" th:title="${i18n.text('Punkt')}" th:aria-label="${i18n.text('Punkt')}">&#8226;</button>
+            <button type="button" class="pt-knopf pt-knopf-leise" data-format="unterpunkt" th:title="${i18n.text('Unterpunkt')}" th:aria-label="${i18n.text('Unterpunkt')}">&#8226;&#8226;</button>
+            <button type="button" class="pt-knopf pt-knopf-leise" data-format="datum" th:title="${i18n.text('Datum einfügen')}" th:aria-label="${i18n.text('Datum einfügen')}"><i class="pi pi-calendar" aria-hidden="true"></i></button>
+            <button type="button" class="pt-knopf pt-knopf-leise" data-format="erledigt" th:title="${i18n.text('Markierung erledigt')}" th:aria-label="${i18n.text('Markierung erledigt')}">[x]</button>
+            <button type="button" class="pt-knopf pt-knopf-leise" data-format="offen" th:title="${i18n.text('Markierung offen')}" th:aria-label="${i18n.text('Markierung offen')}">[.]</button>
+            <form method="post" th:action="@{${adresse}}" class="notizen-loeschen" th:hidden="${notiz.stand.isEmpty()}"
+                  th:hx-confirm="${i18n.text('Diese Notiz löschen?')}">
+                <input type="hidden" name="aktion" value="loeschen"/>
+                <input type="hidden" name="id" th:value="${notiz.id}"/>
+                <input type="hidden" name="stand" th:value="${notiz.stand}"/>
+                <input th:if="${fenster}" type="hidden" name="fenster" value="1"/>
+                <button class="pt-knopf pt-knopf-gefahr" id="notizen-loeschen" th:title="${i18n.text('Löschen')}" th:aria-label="${i18n.text('Löschen')}"><i class="pi pi-trash" aria-hidden="true"></i></button>
+            </form>
+        </div>
+
+        <div class="notizen-konflikt" role="alert" hidden>
+            <p></p>
+            <div class="pt-reihe">
+                <button type="button" class="pt-knopf" data-notizen-abzweigen th:text="${i18n.text('Meinen Text als neue Notiz sichern')}"></button>
+                <button type="button" class="pt-knopf pt-knopf-leise" data-notizen-laden th:text="${i18n.text('Andere Fassung laden')}"></button>
+            </div>
+        </div>
+
+        <!--/* Der Zeilenumbruch nach dem Anfang gehört dazu: der Browser verschluckt genau einen, sonst den ersten der Notiz. */-->
+        <textarea class="notizen-text" spellcheck="true" th:maxlength="${maxText}" th:aria-label="${i18n.text('Text')}">
+[[${notiz.text}]]</textarea>
+        <p class="notizen-status" role="status"></p>
+    </div>
+    <script defer th:src="@{/notizen/notizen.js}"></script>
+</th:block>
+</html>

@@ -19,3 +19,16 @@ plaintext:
     traeger:
       art: lokal
       pfad: traeger
+  # Karte 3458: gesprochene Notizen vom Telefon. Dieselben vier Listen braucht jede Instanz, die den Schalter einschaltet.
+  notizen:
+    telefon:
+      enabled: true
+  mcp:
+    bearer-filter:
+      enabled: true
+      validation: DATABASE
+      url-patterns: [/mcp/*, /api/gespraechsnotizen/*]
+      ui-token-url-patterns: [/api/gespraechsnotizen/*]
+  security:
+    csrf-ignore-patterns: [/api/gespraechsnotizen/**, /mcp/**]
+    permit-all-patterns: [/api/gespraechsnotizen/**, /mcp/**]

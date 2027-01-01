@@ -1,19 +1,20 @@
 # plaintext-modul-notizen
 
-Textnotizen mit Autosave für Plaintext-Anwendungen. Eine Seite «Meine Notizen» mit
-Textfeld (Markdown), das bei jeder Tipp-Pause automatisch speichert, ein Button
-«In eigenem Fenster öffnen» (Popup nur mit dem Editor) und eine Einstellungsseite
-(ADMIN/ROOT) für Speicher-Ablage und Ordner.
+Textnotizen mit Autosave für Plaintext-Anwendungen. Eine Seite «Notizen» mit beliebig vielen
+eigenen Notizen (Markdown), Auswahl mit Suche über Titel und Text, ein Button «In eigenem
+Fenster öffnen» und Einstellungen (ADMIN/ROOT) für Speicher-Ablage und Ordner. Auf Wunsch nimmt
+das Modul gesprochene Notizen vom Telefon an, siehe [docs/02-kontext.md](docs/02-kontext.md).
 
 Gespeichert wird über die **Speicher-Ablagen von plaintext-root** (`DateiAblagenRegister`):
-jede Notiz ist eine Markdown-Datei `<ordner>/<mandant>/<benutzer>.md`. Als Provider
-stehen zur Wahl, was die Anwendung einrichtet (Nextcloud, Git, Lokale Datei).
+die erste Notiz ist die Markdown-Datei `<ordner>/<mandant>/<benutzer>.md`, jede weitere
+`<ordner>/<mandant>/<benutzer>.notizen/<uuid>.md`. Als Provider stehen zur Wahl, was die
+Anwendung einrichtet (Nextcloud, Git, Lokale Datei).
 
 Offen, MPL-2.0.
 
 ## Einbau in eine Plaintext-App
 
-1. **Abhängigkeit** (ab 1.1.0 in Reposilite `https://maven.plaintext.ch/releases`, root ≥ 3.58.0;
+1. **Abhängigkeit** (ab 1.1.0 in Reposilite `https://maven.plaintext.ch/releases`, root ab 3.248.0 für die nächste Version;
    1.0.x liegen auf GitHub Packages):
 
    ```xml
@@ -24,9 +25,8 @@ Offen, MPL-2.0.
    </dependency>
    ```
 
-2. **Fertig.** Das Modul meldet sich selbst (`NotizenAutoConfiguration`,
-   `META-INF/spring/…AutoConfiguration.imports`): Menü-Eintrag «Notizen → Meine Notizen»
-   (alle), «Notizen → Einstellungen» (ADMIN/ROOT) und eine Dashboard-Kachel.
+2. **Fertig.** Die Anwendung findet das Modul über den Scan von `ch.plaintext`: Menü-Eintrag «Notizen»
+   und eine Dashboard-Kachel. Die Einstellungen öffnet das Zahnrad auf der Seite.
 
 3. **Speicher-Ablage einrichten** (ROOT unter «Root → Sidecars», MCP
    `set_speicher_ablage`): das Modul braucht ein `DateiAblagenRegister` mit mindestens
@@ -43,6 +43,8 @@ Offen, MPL-2.0.
 
 ```bash
 mvn verify   # liest root-v2 aus Reposilite (maven.plaintext.ch, nur im LAN), ohne Anmeldung
+node --test src/test/js/notizen.test.js
+./traeger    # Hülle mit dem Modul, dann: python3 traeger-konfig/seite.py (braucht playwright)
 ```
 
 Der Parent ist `plaintext-root-parent`; alle root-Teile sind `provided` — die

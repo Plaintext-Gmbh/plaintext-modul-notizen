@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--/* Karten 2096, 3439 und 3458: wohin die Notizen gehen, nur ADMIN und ROOT. Eine Ansicht, kein Dialog: die Ordnerauswahl aus
+       plaintext-modul-files läge sonst unter ihm. Controller: NotizenSeite. */-->
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{huelle/seite :: seite(${i18n.text('Notizen-Einstellungen')}, ~{::inhalt})}">
+<th:block th:fragment="inhalt">
+    <link rel="stylesheet" th:href="@{/notizen/notizen.css}"/>
+
+    <header th:replace="~{huelle/bausteine :: kopf(${i18n.text('Notizen-Einstellungen')}, ${i18n.text('Die Notizen liegen in einer Speicher-Ablage von plaintext-root. Ablagen richtet ROOT unter Root – Sidecars ein (Nextcloud, Git oder Lokale Datei).')}, ~{::#notizen-zurueck})}"></header>
+    <th:block th:if="${false}"><a id="notizen-zurueck" class="pt-knopf pt-knopf-leise" th:href="@{${adresse}}"><i class="pi pi-arrow-left" aria-hidden="true"></i><span th:text="${i18n.text('Notizen')}"></span></a></th:block>
+
+    <p th:if="${ablagen.isEmpty()}" class="pt-karte" th:text="${i18n.text('Es ist noch keine Speicher-Ablage eingerichtet.')}"></p>
+
+    <form method="post" id="notizen-ziel" class="pt-karte notizen-ziel" th:action="@{${adresse}}">
+        <div class="pt-eingabe">
+            <label for="ablage" th:text="${i18n.text('Speicher-Ablage')}"></label>
+            <select id="ablage" name="ablage"><option value="">–</option><option th:each="a : ${ablagen}" th:value="${a}" th:text="${a}" th:selected="${a == ablage}"></option></select>
+        </div>
+        <div class="pt-eingabe">
+            <label for="ordner" th:text="${i18n.text('Ordner in der Ablage')}"></label>
+            <input type="text" id="ordner" name="ordner" autocomplete="off" th:value="${ordner}"/>
+        </div>
+        <p class="notizen-wahl-meldung pt-feldfehler" role="status"></p>
+        <div class="pt-reihe">
+            <button class="pt-knopf" id="notizen-speichern" name="aktion" value="einstellen"><i class="pi pi-check" aria-hidden="true"></i><span th:text="${i18n.text('Speichern')}"></span></button>
+            <button class="pt-knopf pt-knopf-leise" id="notizen-pruefen" name="aktion" value="pruefen"><i class="pi pi-refresh" aria-hidden="true"></i><span th:text="${i18n.text('Prüfen')}"></span></button>
+            <button th:if="${waehlbar}" type="button" class="pt-knopf pt-knopf-leise" th:data-ordnerwahl="@{/}"
+                    th:data-text-fehlt="${i18n.text('Die Dateiansicht fehlt oder ist zu alt. Eine Administratorin oder ein Administrator aktualisiert dafür das Modul «files».')}"
+                    th:data-text-ablage="${i18n.text('Zuerst eine Speicher-Ablage wählen.')}"><i class="pi pi-folder-open" aria-hidden="true"></i><span th:text="${i18n.text('Ordner auswählen')}"></span></button>
+        </div>
+    </form>
+    <script defer th:src="@{/notizen/notizen.js}"></script>
+</th:block>
+</html>

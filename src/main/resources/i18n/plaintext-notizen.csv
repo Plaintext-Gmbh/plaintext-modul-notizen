@@ -1,6 +1,6 @@
 defaultLabel;languageCode;translatedText
-# plaintext-modul-notizen (Karte 2096): Schluessel = deutscher Text wie in i18n.t('...'). Kein Semikolon in Texten.
-# «Speichern» und «Liste» uebersetzt root (plaintext-root.csv), sie stehen deshalb nicht hier.
+# plaintext-modul-notizen (Karten 2096 und 3458): Schluessel = deutscher Text wie in i18n.text('...'). Kein Semikolon in Texten.
+# «Speichern» steht in plaintext-modul-notizen.csv.
 Notizen;en;Notes
 Notizen;fr;Notes
 Notizen;it;Note
@@ -61,9 +61,6 @@ Prüfen;it;Verifica
 Prüfung erfolgreich, die Ablage ist les- und schreibbar:;en;Check passed, the store can be read and written:
 Prüfung erfolgreich, die Ablage ist les- und schreibbar:;fr;Vérification réussie, l'espace est accessible en lecture et en écriture :
 Prüfung erfolgreich, die Ablage ist les- und schreibbar:;it;Verifica riuscita, l'archivio è leggibile e scrivibile:
-Gespeichert:;en;Saved:
-Gespeichert:;fr;Enregistré :
-Gespeichert:;it;Salvato:
 Fehler:;en;Error:
 Fehler:;fr;Erreur :
 Fehler:;it;Errore:
@@ -73,6 +70,72 @@ Die Dateiansicht fehlt oder ist zu alt. Eine Administratorin oder ein Administra
 Zuerst eine Speicher-Ablage wählen.;en;Choose a file store first.
 Zuerst eine Speicher-Ablage wählen.;fr;Choisissez d'abord un espace de stockage.
 Zuerst eine Speicher-Ablage wählen.;it;Scegliere prima un archivio file.
-Auswählen;en;Select
-Auswählen;fr;Sélectionner
-Auswählen;it;Seleziona
+Neue Notiz;en;New note
+Neue Notiz;fr;Nouvelle note
+Neue Notiz;it;Nuova nota
+Ohne Titel;en;Untitled
+Ohne Titel;fr;Sans titre
+Ohne Titel;it;Senza titolo
+Titel;en;Title
+Titel;fr;Titre
+Titel;it;Titolo
+Text;en;Text
+Text;fr;Texte
+Text;it;Testo
+Löschen;en;Delete
+Löschen;fr;Supprimer
+Löschen;it;Elimina
+Ordner auswählen;en;Select folder
+Ordner auswählen;fr;Sélectionner un dossier
+Ordner auswählen;it;Seleziona cartella
+Notiz wählen oder suchen;en;Choose or search a note
+Notiz wählen oder suchen;fr;Choisir ou rechercher une note
+Notiz wählen oder suchen;it;Scegli o cerca una nota
+Keine Treffer;en;No results
+Keine Treffer;fr;Aucun résultat
+Keine Treffer;it;Nessun risultato
+Es gibt weitere. Die Suche grenzt ein.;en;There are more. Search to narrow them down.
+Es gibt weitere. Die Suche grenzt ein.;fr;Il y en a d'autres. La recherche permet de filtrer.
+Es gibt weitere. Die Suche grenzt ein.;it;Ce ne sono altre. La ricerca restringe l'elenco.
+Diese Notiz löschen?;en;Delete this note?
+Diese Notiz löschen?;fr;Supprimer cette note ?
+Diese Notiz löschen?;it;Eliminare questa nota?
+Diese Notiz wurde inzwischen gelöscht.;en;This note has since been deleted.
+Diese Notiz wurde inzwischen gelöscht.;fr;Cette note a été supprimée entre-temps.
+Diese Notiz wurde inzwischen gelöscht.;it;Questa nota è stata nel frattempo eliminata.
+Diese Notiz wurde inzwischen an anderer Stelle geändert. Ihr Text ist noch nicht gespeichert.;en;This note has since been changed elsewhere. Your text is not saved yet.
+Diese Notiz wurde inzwischen an anderer Stelle geändert. Ihr Text ist noch nicht gespeichert.;fr;Cette note a été modifiée ailleurs entre-temps. Votre texte n'est pas encore enregistré.
+Diese Notiz wurde inzwischen an anderer Stelle geändert. Ihr Text ist noch nicht gespeichert.;it;Questa nota è stata nel frattempo modificata altrove. Il suo testo non è ancora salvato.
+Andere Fassung laden;en;Load the other version
+Andere Fassung laden;fr;Charger l'autre version
+Andere Fassung laden;it;Carica l'altra versione
+Meinen Text als neue Notiz sichern;en;Save my text as a new note
+Meinen Text als neue Notiz sichern;fr;Enregistrer mon texte comme nouvelle note
+Meinen Text als neue Notiz sichern;it;Salva il mio testo come nuova nota
+Der Text oder der Titel ist zu lang.;en;The text or the title is too long.
+Der Text oder der Titel ist zu lang.;fr;Le texte ou le titre est trop long.
+Der Text oder der Titel ist zu lang.;it;Il testo o il titolo è troppo lungo.
+Nicht gespeichert, neuer Versuch folgt. Ihr Text steht noch hier.;en;Not saved, trying again shortly. Your text is still here.
+Nicht gespeichert, neuer Versuch folgt. Ihr Text steht noch hier.;fr;Non enregistré, nouvel essai sous peu. Votre texte est toujours là.
+Nicht gespeichert, neuer Versuch folgt. Ihr Text steht noch hier.;it;Non salvato, nuovo tentativo a breve. Il suo testo è ancora qui.
+Notiz gelöscht;en;Note deleted
+Notiz gelöscht;fr;Note supprimée
+Notiz gelöscht;it;Nota eliminata
+Nicht gelöscht;en;Not deleted
+Nicht gelöscht;fr;Non supprimé
+Nicht gelöscht;it;Non eliminato
+Nicht angelegt;en;Not created
+Nicht angelegt;fr;Non créé
+Nicht angelegt;it;Non creato
+Nicht gespeichert;en;Not saved
+Nicht gespeichert;fr;Non enregistré
+Nicht gespeichert;it;Non salvato
+Diese Ablage gibt es nicht.;en;This file store does not exist.
+Diese Ablage gibt es nicht.;fr;Cet espace de stockage n'existe pas.
+Diese Ablage gibt es nicht.;it;Questo archivio non esiste.
+Die Speicher-Ablage ist nicht erreichbar.;en;The file store cannot be reached.
+Die Speicher-Ablage ist nicht erreichbar.;fr;L'espace de stockage n'est pas accessible.
+Die Speicher-Ablage ist nicht erreichbar.;it;L'archivio file non è raggiungibile.
+Die Notiz wurde inzwischen an anderer Stelle geändert.;en;The note has since been changed elsewhere.
+Die Notiz wurde inzwischen an anderer Stelle geändert.;fr;La note a été modifiée ailleurs entre-temps.
+Die Notiz wurde inzwischen an anderer Stelle geändert.;it;La nota è stata nel frattempo modificata altrove.
